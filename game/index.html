@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MONSOON GP — Harbour Hairpin</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b2230; font-family: 'Segoe UI', system-ui, sans-serif; }
+  #app { position: fixed; inset: 0; }
+  #game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* ---- HUD ---- */
+  #hud { position: absolute; inset: 0; pointer-events: none; color: #fff; }
+  .hud-top {
+    position: absolute; top: 0; left: 0; right: 0; height: 58px;
+    display: flex; align-items: stretch; gap: 0;
+    background: linear-gradient(180deg, rgba(6,18,26,0.94), rgba(6,18,26,0.78) 80%, transparent);
+    padding: 6px 14px 0 14px;
+  }
+  .hud-cell {
+    display: flex; align-items: baseline; gap: 8px; padding: 0 18px;
+    border-left: 2px solid rgba(255,255,255,0.18);
+  }
+  .hud-cell:first-child { border-left: none; padding-left: 4px; }
+  .hud-cell.pos .hud-big { color: #ffb020; }
+  .hud-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #9fc3d8; }
+  .hud-big { font-size: 30px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; text-shadow: 0 2px 6px rgba(0,0,0,0.7); }
+  .hud-unit { font-size: 13px; color: #cfe3ef; }
+  .hud-map { position: absolute; top: 66px; right: 14px; text-align: right; }
+  .hud-map canvas { background: rgba(6,18,26,0.55); border: 1px solid rgba(255,255,255,0.25); border-radius: 6px; }
+  .hud-map-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #9fc3d8; margin-top: 2px; }
+  .hud-sectors {
+    position: absolute; left: 14px; bottom: 14px; display: flex; gap: 10px;
+    font-size: 14px; color: #cfe3ef;
+  }
+  .hud-sectors div { background: rgba(6,18,26,0.65); border: 1px solid rgba(255,255,255,0.2); border-radius: 5px; padding: 4px 10px; }
+  .hud-sectors b { color: #ffb020; font-variant-numeric: tabular-nums; }
+  .hud-toast {
+    position: absolute; left: 50%; top: 84px; transform: translateX(-50%) scale(0.96);
+    background: rgba(6,18,26,0.85); border: 1px solid #ffb020; color: #ffb020;
+    font-size: 20px; font-weight: 800; letter-spacing: 1px; padding: 8px 22px; border-radius: 6px;
+    opacity: 0; transition: opacity 0.25s, transform 0.25s;
+  }
+  .hud-toast.show { opacity: 1; transform: translateX(-50%) scale(1); }
+  .hud-count {
+    position: absolute; left: 50%; top: 38%; transform: translate(-50%, -50%);
+    font-size: 120px; font-weight: 900; color: #ffb020;
+    text-shadow: 0 4px 0 rgba(0,0,0,0.55), 0 0 42px rgba(255,176,32,0.5);
+    opacity: 0; transition: opacity 0.15s;
+  }
+  .hud-count.show { opacity: 1; }
+  .hud-hint { position: absolute; right: 14px; bottom: 14px; font-size: 12px; color: rgba(207,227,239,0.75); }
+
+  /* ---- Screens ---- */
+  #screens { position: absolute; inset: 0; pointer-events: none; }
+  .screen { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: auto; }
+  .screen.hidden { display: none; }
+  .menu-card {
+    background: rgba(6, 20, 29, 0.92); border: 1px solid rgba(255,176,32,0.55); border-radius: 12px;
+    padding: 26px 34px; max-width: 760px; width: calc(100% - 60px); color: #eaf4f9;
+    box-shadow: 0 18px 60px rgba(0,0,0,0.6); text-align: center;
+  }
+  .menu-card h1 { margin: 0; font-size: 46px; letter-spacing: 4px; color: #ffb020; text-shadow: 0 3px 0 rgba(0,0,0,0.5); }
+  .menu-card h2 { margin: 18px 0 8px; font-size: 13px; letter-spacing: 3px; color: #9fc3d8; }
+  .menu-sub { margin: 6px 0 0; color: #cfe3ef; font-size: 15px; }
+  .car-row, .track-row { display: flex; gap: 10px; justify-content: center; }
+  .car-card, .track-card {
+    background: rgba(255,255,255,0.06); border: 2px solid rgba(255,255,255,0.18); border-radius: 8px;
+    color: #eaf4f9; padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 4px;
+    font-size: 13px; min-width: 180px; text-align: left;
+  }
+  .car-card:hover, .track-card:hover { border-color: rgba(255,176,32,0.7); }
+  .car-card.selected, .track-card.selected { border-color: #ffb020; background: rgba(255,176,32,0.14); }
+  .car-card b, .track-card b { font-size: 15px; }
+  .car-card span:last-child, .track-card span:last-child { color: #9fc3d8; font-size: 12px; line-height: 1.35; }
+  .car-swatch { display: inline-block; width: 26px; height: 14px; border-radius: 7px; border: 1px solid rgba(0,0,0,0.5); }
+  .start-btn {
+    margin-top: 20px; background: #ffb020; color: #1a1200; border: none; border-radius: 8px;
+    font-size: 20px; font-weight: 800; letter-spacing: 1px; padding: 12px 34px; cursor: pointer;
+  }
+  .start-btn:hover { background: #ffc44d; }
+  .menu-foot { margin: 14px 0 0; font-size: 12px; color: #9fc3d8; }
+  .podium { display: flex; gap: 10px; justify-content: center; align-items: flex-end; margin: 16px 0 8px; }
+  .podium-spot { display: flex; flex-direction: column; gap: 4px; align-items: center; font-size: 13px; }
+  .podium-spot.p1 { order: 2; }
+  .podium-spot.p2 { order: 1; }
+  .podium-spot.p3 { order: 3; }
+  .podium-pos { font-size: 30px; font-weight: 900; color: #ffb020; }
+  .podium-name { border: 2px solid #fff; border-radius: 6px; padding: 4px 10px; font-weight: 700; }
+  .results-table { margin: 10px auto 4px; max-width: 560px; font-size: 14px; }
+  .results-row { display: grid; grid-template-columns: 30px 16px 1fr 90px 110px; gap: 8px; align-items: center; padding: 4px 6px; border-bottom: 1px solid rgba(255,255,255,0.12); text-align: left; font-variant-numeric: tabular-nums; }
+  .results-row .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="MONSOON GP: top-down harbour racing in the rain, 8 cars, 3 laps"></canvas>
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
