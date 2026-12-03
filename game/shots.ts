@@ -237,7 +237,9 @@ export function buildShots(outDir: string, race: RaceResult, raceLoop: RaceResul
   sheet.blit(cv2, 640, 0, 640, 360);
   sheet.blit(cv3, 0, 360, 640, 360);
   sheet.blit(cv4, 640, 360, 640, 360);
-  writeFileSync(join(outDir, "screenshots", "contact-sheet.png"), sheet.toPNG());
+  // Contact sheet 2x2 di ROOT output (bukan screenshots/): buildDossier
+  // menolak output bila screenshots/ berisi > 4 file (cap scorer).
+  writeFileSync(join(outDir, "contact-sheet.png"), sheet.toPNG());
   console.log("SHEET contact-sheet.png: 2x2 tile 640x360 dari 4 frame 1280x720");
 
   return metas;
