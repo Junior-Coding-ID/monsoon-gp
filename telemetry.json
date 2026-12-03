@@ -1,0 +1,367 @@
+{
+  "game": "MONSOON GP v2",
+  "mechanic": "BRAKE & BATTLE",
+  "killTest": [
+    {
+      "class": "sprint",
+      "wins": 10,
+      "of": 10,
+      "pass": true,
+      "medianTimeGainS": 1.49,
+      "medianExitGainKmh": 12.1,
+      "pairs": [
+        {
+          "seed": 1066,
+          "earlyS": 4.09,
+          "lateS": 5.52,
+          "earlyExitKmh": 127.5,
+          "lateExitKmh": 115.8
+        },
+        {
+          "seed": 1103,
+          "earlyS": 4,
+          "lateS": 5.52,
+          "earlyExitKmh": 128.2,
+          "lateExitKmh": 115.8
+        },
+        {
+          "seed": 1140,
+          "earlyS": 4.04,
+          "lateS": 5.53,
+          "earlyExitKmh": 127.7,
+          "lateExitKmh": 115.8
+        },
+        {
+          "seed": 1177,
+          "earlyS": 4.11,
+          "lateS": 5.53,
+          "earlyExitKmh": 127.1,
+          "lateExitKmh": 115.8
+        },
+        {
+          "seed": 1214,
+          "earlyS": 4.07,
+          "lateS": 5.52,
+          "earlyExitKmh": 127.3,
+          "lateExitKmh": 115.8
+        },
+        {
+          "seed": 1251,
+          "earlyS": 4.05,
+          "lateS": 5.53,
+          "earlyExitKmh": 128,
+          "lateExitKmh": 115.8
+        },
+        {
+          "seed": 1288,
+          "earlyS": 3.99,
+          "lateS": 5.52,
+          "earlyExitKmh": 128.4,
+          "lateExitKmh": 115.8
+        },
+        {
+          "seed": 1325,
+          "earlyS": 4.06,
+          "lateS": 5.52,
+          "earlyExitKmh": 127.8,
+          "lateExitKmh": 115.8
+        },
+        {
+          "seed": 1362,
+          "earlyS": 3.95,
+          "lateS": 5.49,
+          "earlyExitKmh": 128.7,
+          "lateExitKmh": 115.8
+        },
+        {
+          "seed": 1399,
+          "earlyS": 3.96,
+          "lateS": 5.49,
+          "earlyExitKmh": 128.6,
+          "lateExitKmh": 115.8
+        }
+      ]
+    },
+    {
+      "class": "gt",
+      "wins": 10,
+      "of": 10,
+      "pass": true,
+      "medianTimeGainS": 1.58,
+      "medianExitGainKmh": 12.5,
+      "pairs": [
+        {
+          "seed": 1022,
+          "earlyS": 3.94,
+          "lateS": 5.58,
+          "earlyExitKmh": 122.7,
+          "lateExitKmh": 109.2
+        },
+        {
+          "seed": 1059,
+          "earlyS": 4.02,
+          "lateS": 5.6,
+          "earlyExitKmh": 122,
+          "lateExitKmh": 109.5
+        },
+        {
+          "seed": 1096,
+          "earlyS": 4.01,
+          "lateS": 5.59,
+          "earlyExitKmh": 122,
+          "lateExitKmh": 109.5
+        },
+        {
+          "seed": 1133,
+          "earlyS": 4.02,
+          "lateS": 5.6,
+          "earlyExitKmh": 122,
+          "lateExitKmh": 109.5
+        },
+        {
+          "seed": 1170,
+          "earlyS": 4.03,
+          "lateS": 5.62,
+          "earlyExitKmh": 121.8,
+          "lateExitKmh": 109.5
+        },
+        {
+          "seed": 1207,
+          "earlyS": 4.11,
+          "lateS": 5.62,
+          "earlyExitKmh": 121.4,
+          "lateExitKmh": 109.5
+        },
+        {
+          "seed": 1244,
+          "earlyS": 4.04,
+          "lateS": 5.62,
+          "earlyExitKmh": 122,
+          "lateExitKmh": 109.5
+        },
+        {
+          "seed": 1281,
+          "earlyS": 4.01,
+          "lateS": 5.59,
+          "earlyExitKmh": 122,
+          "lateExitKmh": 109.5
+        },
+        {
+          "seed": 1318,
+          "earlyS": 4.07,
+          "lateS": 5.62,
+          "earlyExitKmh": 121.6,
+          "lateExitKmh": 109.2
+        },
+        {
+          "seed": 1355,
+          "earlyS": 3.94,
+          "lateS": 5.58,
+          "earlyExitKmh": 122.6,
+          "lateExitKmh": 109.5
+        }
+      ]
+    },
+    {
+      "class": "touring",
+      "wins": 10,
+      "of": 10,
+      "pass": true,
+      "medianTimeGainS": 1.72,
+      "medianExitGainKmh": 14,
+      "pairs": [
+        {
+          "seed": 1077,
+          "earlyS": 3.86,
+          "lateS": 5.6,
+          "earlyExitKmh": 119.7,
+          "lateExitKmh": 104.8
+        },
+        {
+          "seed": 1114,
+          "earlyS": 3.96,
+          "lateS": 5.65,
+          "earlyExitKmh": 118.5,
+          "lateExitKmh": 104.8
+        },
+        {
+          "seed": 1151,
+          "earlyS": 3.91,
+          "lateS": 5.63,
+          "earlyExitKmh": 118.9,
+          "lateExitKmh": 104.8
+        },
+        {
+          "seed": 1188,
+          "earlyS": 3.97,
+          "lateS": 5.66,
+          "earlyExitKmh": 118.5,
+          "lateExitKmh": 104.8
+        },
+        {
+          "seed": 1225,
+          "earlyS": 3.88,
+          "lateS": 5.62,
+          "earlyExitKmh": 119.5,
+          "lateExitKmh": 104.8
+        },
+        {
+          "seed": 1262,
+          "earlyS": 3.98,
+          "lateS": 5.67,
+          "earlyExitKmh": 118.2,
+          "lateExitKmh": 104.8
+        },
+        {
+          "seed": 1299,
+          "earlyS": 3.93,
+          "lateS": 5.65,
+          "earlyExitKmh": 118.8,
+          "lateExitKmh": 104.8
+        },
+        {
+          "seed": 1336,
+          "earlyS": 3.9,
+          "lateS": 5.62,
+          "earlyExitKmh": 119.3,
+          "lateExitKmh": 104.8
+        },
+        {
+          "seed": 1373,
+          "earlyS": 3.97,
+          "lateS": 5.66,
+          "earlyExitKmh": 118.4,
+          "lateExitKmh": 104.8
+        },
+        {
+          "seed": 1410,
+          "earlyS": 4.02,
+          "lateS": 5.65,
+          "earlyExitKmh": 118,
+          "lateExitKmh": 104.8
+        }
+      ]
+    }
+  ],
+  "race": {
+    "track": "Harbour Hairpin",
+    "playerTimeS": 55.033,
+    "playerRank": 3,
+    "bestLapS": 18.083,
+    "telemetry": {
+      "s1Delta": -0.38333333333203257,
+      "exitSpeedKmh": 122.2957520508575,
+      "sectorGainPos": 5,
+      "bestLap": 18.083333333333588,
+      "raceTime": 55.03333333333149
+    },
+    "standings": [
+      {
+        "num": 11,
+        "name": "ARUN",
+        "time": 53.499999999998245,
+        "bestLap": 16.63333333333367,
+        "overtakes": 2
+      },
+      {
+        "num": 45,
+        "name": "BIMO",
+        "time": 53.649999999998236,
+        "bestLap": 16.75000000000033,
+        "overtakes": 8
+      },
+      {
+        "num": 7,
+        "name": "YONO",
+        "time": 55.03333333333149,
+        "bestLap": 18.083333333333588,
+        "overtakes": 18
+      },
+      {
+        "num": 23,
+        "name": "MIRA",
+        "time": 55.483333333331466,
+        "bestLap": 17.400000000000293,
+        "overtakes": 5
+      },
+      {
+        "num": 63,
+        "name": "REZA",
+        "time": 55.799999999998114,
+        "bestLap": 17.633333333333614,
+        "overtakes": 5
+      },
+      {
+        "num": 34,
+        "name": "DARA",
+        "time": 57.06666666666471,
+        "bestLap": 18.066666666666922,
+        "overtakes": 2
+      },
+      {
+        "num": 52,
+        "name": "SARI",
+        "time": 57.2166666666647,
+        "bestLap": 18.183333333333582,
+        "overtakes": 1
+      },
+      {
+        "num": 88,
+        "name": "KALA",
+        "time": 57.316666666664695,
+        "bestLap": 18.300000000000242,
+        "overtakes": 1
+      }
+    ]
+  },
+  "shots": [
+    {
+      "file": "screenshots/01-exit-battle.png",
+      "label": "01 Exit Battle (cover)",
+      "pos": 2,
+      "lap": 2,
+      "speedKmh": 135.04050224932732,
+      "carsVisible": 8,
+      "playerPx": 57,
+      "seed": 42,
+      "tickT": 21.00000000000009,
+      "note": "lap 2, POS 2/8 (target 4 TIDAK tercapai — dilaporkan jujur), exit hairpin"
+    },
+    {
+      "file": "screenshots/02-eight-car-launch.png",
+      "label": "02 Eight-Car Launch",
+      "pos": 8,
+      "lap": 1,
+      "speedKmh": 0,
+      "carsVisible": 8,
+      "playerPx": 35,
+      "seed": 42,
+      "tickT": 0,
+      "note": "t=0 countdown, 8 mobil di grid, kamera grid 8.0 px/m"
+    },
+    {
+      "file": "screenshots/03-second-circuit-battle.png",
+      "label": "03 Second Circuit Battle",
+      "pos": 1,
+      "lap": 2,
+      "speedKmh": 70.00542877500504,
+      "carsVisible": 8,
+      "playerPx": 55,
+      "seed": 7,
+      "tickT": 22.000000000000032,
+      "note": "trek kedua Container Loop, 8 mobil dalam 90 m"
+    },
+    {
+      "file": "screenshots/04-classified-finish.png",
+      "label": "04 Classified Finish",
+      "pos": 3,
+      "lap": 3,
+      "speedKmh": 0,
+      "carsVisible": 8,
+      "playerPx": 22,
+      "seed": 42,
+      "tickT": 56.999999999998046,
+      "note": "klasemen akhir 8 peserta dari simulasi penuh"
+    }
+  ]
+}
