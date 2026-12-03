@@ -12,6 +12,8 @@ import { fileURLToPath } from "node:url";
 import { killTest, runRace } from "./game/replay.ts";
 import { buildShots } from "./game/shots.ts";
 import { HARBOUR, CONTAINER_LOOP } from "./game/sim.ts";
+import { buildDossier, DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from "./vendor/makefun-game.ts";
+void DOSSIER_MAX_BYTES; void DOSSIER_MAX_IMAGES; void GAME_PATH_MAX_BYTES; void INDEX_HTML_MAX_BYTES;
 
 // Lokasi file ini (bukan cwd) — semua path repo diturunkan dari sini.
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -174,3 +176,25 @@ requestAnimationFrame(loop);
 // ---- Tulis index.html SETELAH INDEX_HTML didefinisikan (hindari TDZ) ----
 writeFileSync(join(outDir, "index.html"), INDEX_HTML);
 console.log("index.html written");
+
+// ---- Dossier (WAJIB: juri membandingkan entri lewat /output/dossier.json) ----
+// buildDossier membaca out/game/ (index.html playable) + out/screenshots/
+// (tepat 4 frame; contact sheet tinggal di root output agar tidak kena cap
+// max 4 screenshot). Caps persis seperti main.ts v1 / gate.json scorer.
+mkdirSync(join(outDir, "game"), { recursive: true });
+writeFileSync(join(outDir, "game", "index.html"), INDEX_HTML);
+const DOSSIER_CAPS: DossierCaps = {
+  text_max_bytes: 163840,
+  screenshots: { max: 4, max_bytes: 262144 },
+  game_max_files: 993,
+  game_max_bytes: 50331648,
+  game_path_max_bytes: 1000,
+};
+try {
+  writeFileSync(join(outDir, "dossier.json"), buildDossier(outDir, DOSSIER_CAPS));
+  console.log("dossier.json written");
+} catch (err) {
+  if (!(err instanceof DossierError)) throw err;
+  console.error(`main.ts: no dossier.json written: buildDossier refuses: ${err.message}`);
+  process.exitCode = 1;
+}
